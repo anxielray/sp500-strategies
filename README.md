@@ -28,3 +28,28 @@ sp500
 ├── README.md
 └── requirements.txt
 ```
+
+### Pipeline
+
+- The project will have the following pipeline.
+
+```txt
+Raw stock data
+       ↓
+Feature engineering
+(Bollinger, RSI, MACD)
+       ↓
+Build dataset without leakage
+       ↓
+Train ML models
+       ↓
+Cross validation
+       ↓
+Generate ML signal
+       ↓
+Convert signal to trading strategy
+       ↓
+Backtest strategy
+       ↓
+Compare vs S&P 500
+```
