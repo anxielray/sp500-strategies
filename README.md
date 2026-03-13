@@ -44,7 +44,7 @@ The dataset is simplified for educational purposes:
 ```sh
 sp500-strategies
 ├── data
-│   ├── HistoricalData.csv
+│   ├── HistoricalPrice.csv
 │   └── all_stocks_5yr.csv
 │
 ├── requirements.txt
