@@ -195,6 +195,19 @@ This allows the machine learning model to predict the probability that a stock p
 
 The machine learning signal is converted into a simple trading strategy.
 
+Using the machine learning probability signal, a **binary long-only strategy** was constructed:
+
+- **Buy** if signal > 0.5
+- **Do nothing** if signal ≤ 0.5
+- **Invest $1 per day** proportionally according to signals
+
+Outputs:
+
+- **results.csv** – daily PnL for the strategy and S&P 500
+- **strategy.png** – cumulative PnL comparison plot
+
+This allows visualization of whether the ML signal **adds value over the benchmark**.
+
 ### Trading Rule
 
 If the predicted probability that the stock price increases is greater than 0.5, the strategy takes a **long position** for one day.
