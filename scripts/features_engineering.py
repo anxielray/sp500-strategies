@@ -34,7 +34,7 @@ def create_target(df):
         .shift(-2)
     )
 
-    df["target"] = np.sign(df["future_return"])
+    df["target"] = (df["future_return"] > 0).astype(int)
 
     return df
 
