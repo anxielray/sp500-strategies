@@ -1,2 +1,7 @@
 *.ray
 ray.*
+*.zip
+*.sh
+.virtual_documents/
+.ipynb_checkpoints/
+*.pkl
