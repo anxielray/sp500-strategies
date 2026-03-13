@@ -151,3 +151,33 @@ Measure volatility using standard deviation bands around a moving average.
 Indicators are computed independently for each stock ticker.
 
 Rows containing missing values from rolling windows are removed before training the machine learning model.
+
+## Machine Learning Pipeline
+
+The machine learning pipeline is implemented using scikit-learn.
+
+Pipeline steps:
+
+1. **Imputer** – replaces missing values using the median
+2. **Scaler** – standardizes features
+3. **Model** – Random Forest classifier
+
+## Cross Validation
+
+A **Time Series Split** with 10 folds is used to respect temporal ordering.
+
+This prevents look-ahead bias and ensures that the model is always trained on past data and evaluated on future data.
+
+Metrics recorded for each fold:
+
+- AUC
+- Accuracy
+- Log Loss
+
+Results are stored in:
+
+results/cross-validation/ml_metrics_train.csv
+
+A plot of the AUC across folds is saved as:
+
+results/cross-validation/metric_train.png
