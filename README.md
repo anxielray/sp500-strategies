@@ -181,3 +181,12 @@ results/cross-validation/ml_metrics_train.csv
 A plot of the AUC across folds is saved as:
 
 results/cross-validation/metric_train.png
+
+### Binary Target
+
+The prediction task is formulated as a binary classification problem.
+
+target = 1 if return(D+1, D+2) > 0
+target = 0 otherwise
+
+This allows the machine learning model to predict the probability that a stock price will increase on the next trading day.
