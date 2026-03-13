@@ -14,7 +14,6 @@ import joblib
 
 
 DATA_PATH = Path("data/processed_dataset.csv")
-
 RESULT_PATH = Path("results/cross-validation")
 RESULT_PATH.mkdir(parents=True, exist_ok=True)
 
@@ -37,45 +36,35 @@ def prepare_features(df):
         "bollinger_high",
         "bollinger_low",
     ]
-
     X = df[features]
     y = df["target"]
-
     return X, y, features
 
 
 def build_pipeline():
-
     pipeline = Pipeline(
-
         [
             ("imputer", SimpleImputer(strategy="median")),
             ("scaler", StandardScaler()),
             ("model", RandomForestClassifier(n_estimators=100, n_jobs=-1)),
         ]
-
     )
-
     return pipeline
 
 
-def run_cross_validation(X, y):
-
+def run_cross_validation(X, y, features):
     tscv = TimeSeriesSplit(n_splits=10)
-
-    pipeline = build_pipeline()
-
     metrics = []
+    all_feature_importances = pd.DataFrame()
 
     for fold, (train_idx, val_idx) in enumerate(tscv.split(X)):
-
         X_train, X_val = X.iloc[train_idx], X.iloc[val_idx]
         y_train, y_val = y.iloc[train_idx], y.iloc[val_idx]
 
+        pipeline = build_pipeline()
         pipeline.fit(X_train, y_train)
 
         prob = pipeline.predict_proba(X_val)[:, 1]
-
         pred = pipeline.predict(X_val)
 
         auc = roc_auc_score(y_val, prob)
@@ -84,45 +73,52 @@ def run_cross_validation(X, y):
 
         metrics.append([fold, auc, acc, ll])
 
-    metrics_df = pd.DataFrame(
-        metrics, columns=["fold", "AUC", "Accuracy", "LogLoss"]
+        # --- Feature Importance for this fold ---
+        importances = pipeline.named_steps["model"].feature_importances_
+        fold_df = pd.DataFrame({
+            "fold": fold,
+            "feature": features,
+            "importance": importances
+        }).sort_values(by="importance", ascending=False).head(10)
+        all_feature_importances = pd.concat([all_feature_importances, fold_df], axis=0)
+
+    metrics_df = pd.DataFrame(metrics, columns=["fold", "AUC", "Accuracy", "LogLoss"])
+    
+    # Save top 10 feature importance across folds
+    all_feature_importances.to_csv(
+        RESULT_PATH / "top_10_feature_importance.csv", index=False
     )
 
     return metrics_df, pipeline
 
 
 def plot_metric(metrics_df):
-
     plt.figure()
-
     plt.plot(metrics_df["fold"], metrics_df["AUC"], marker="o")
-
     plt.xlabel("Fold")
     plt.ylabel("AUC")
-
     plt.title("Cross Validation AUC")
-
-    plt.savefig("results/cross-validation/metric_train.png")
+    plt.savefig(RESULT_PATH / "metric_train.png")
 
 
 def main():
-
     print("Loading dataset...")
     df = load_dataset()
 
     X, y, features = prepare_features(df)
 
     print("Running cross validation...")
-    metrics_df, pipeline = run_cross_validation(X, y)
+    metrics_df, pipeline = run_cross_validation(X, y, features)
 
-    metrics_df.to_csv("results/cross-validation/ml_metrics_train.csv", index=False)
+    metrics_df.to_csv(RESULT_PATH / "ml_metrics_train.csv", index=False)
 
     plot_metric(metrics_df)
 
     print("Saving temporary model...")
-    joblib.dump(pipeline, "results/cross-validation/temp_model.pkl")
+    joblib.dump(pipeline, RESULT_PATH / "temp_model.pkl")
 
     print(metrics_df)
+    print("Top 10 feature importances saved to top_10_feature_importance.csv")
 
 
 if __name__ == "__main__":
