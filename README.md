@@ -245,3 +245,7 @@ Average performance across folds:
 This result is consistent with financial prediction tasks, where short-term stock movements are close to random due to market efficiency.
 
 Even weak predictive signals can still be exploited by trading strategies that rank assets by predicted probability.
+
+## Milestones and Notes
+
+- If interested in the notes and milestones during the completion of this project, you can check them out at [here](https://github.com/anxielray/Notes/tree/main/SP500)
