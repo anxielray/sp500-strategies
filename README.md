@@ -100,7 +100,7 @@ Backtest strategy
 Compare vs S&P 500
 ```
 
-## Feature Engineering
+## Feature-Engineering
 
 The first step of the pipeline consists of transforming raw stock prices into features suitable for machine learning models.
 
@@ -119,3 +119,35 @@ Returns are preferred over raw prices because:
 Returns are computed independently for each stock ticker to avoid mixing time series from different companies.
 
 Missing values may appear at the beginning of each ticker's time series because the previous day's price is unavailable.
+
+## Target Construction
+
+The prediction target is defined as the direction of the future return.
+
+For each day D, the model predicts the sign of the return between D+1 and D+2.
+
+target = sign(return(D+1, D+2))
+
+The return is shifted forward to avoid data leakage.
+
+This ensures the model only uses information available at time D when making predictions.
+
+## Feature Engineering
+
+Three technical indicators are computed for each stock:
+
+RSI (Relative Strength Index)
+
+Measures momentum and identifies overbought or oversold conditions.
+
+MACD (Moving Average Convergence Divergence)
+
+Measures trend strength using exponential moving averages.
+
+Bollinger Bands
+
+Measure volatility using standard deviation bands around a moving average.
+
+Indicators are computed independently for each stock ticker.
+
+Rows containing missing values from rolling windows are removed before training the machine learning model.
