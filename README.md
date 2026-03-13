@@ -190,3 +190,45 @@ target = 1 if return(D+1, D+2) > 0
 target = 0 otherwise
 
 This allows the machine learning model to predict the probability that a stock price will increase on the next trading day.
+
+## Strategy Backtesting
+
+The machine learning signal is converted into a simple trading strategy.
+
+### Trading Rule
+
+If the predicted probability that the stock price increases is greater than 0.5, the strategy takes a **long position** for one day.
+
+Otherwise, no position is taken.
+
+### Strategy Return
+
+The daily strategy return is computed as:
+
+strategy_return = position × future_return
+
+Where:
+
+- position = 1 if signal > 0.5
+- position = 0 otherwise
+
+### Evaluation
+
+The cumulative profit and loss (PnL) of the strategy is compared to the S&P 500 index benchmark.
+
+The results are saved in:
+
+results/strategy/strategy.png
+
+## Model Performance
+
+A Random Forest classifier was evaluated using time-series cross validation with 10 folds.
+
+Average performance across folds:
+
+- **AUC ≈ 0.50**
+- **Accuracy ≈ 0.50**
+
+This result is consistent with financial prediction tasks, where short-term stock movements are close to random due to market efficiency.
+
+Even weak predictive signals can still be exploited by trading strategies that rank assets by predicted probability.
