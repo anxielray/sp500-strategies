@@ -99,3 +99,23 @@ Backtest strategy
        ↓
 Compare vs S&P 500
 ```
+
+## Feature Engineering
+
+The first step of the pipeline consists of transforming raw stock prices into features suitable for machine learning models.
+
+### Daily Returns
+
+Daily returns are computed using the closing prices of each stock:
+
+Return*t = (Close_t − Close*{t-1}) / Close\_{t-1}
+
+Returns are preferred over raw prices because:
+
+- Returns are closer to stationary than price series
+- Returns allow comparison between assets with different price scales
+- Most financial models operate on return distributions rather than price levels
+
+Returns are computed independently for each stock ticker to avoid mixing time series from different companies.
+
+Missing values may appear at the beginning of each ticker's time series because the previous day's price is unavailable.
